@@ -52,22 +52,22 @@ header:
 
   <section class="paper-section paper-container paper-abstract" id="abstract" aria-labelledby="abstract-title">
     <h2 id="abstract-title" class="paper-section-title">Abstract</h2>
-    <p>Camera-based water-level measurement is inexpensive and easy to deploy, but existing methods often become unreliable in complex environments. Gauge tilt, changing illumination, rain, dirt, occlusion, and low-detail nighttime imagery can all produce inaccurate readings.</p>
-    <p>We introduce an automatic water-level detection pipeline that combines adaptive-threshold Canny edges and Hough-line correction with an improved YOLOv5m segmentation model. The method isolates and straightens the gauge, segments its visible height, applies temporal context to correct implausible changes, and converts the result into a physical water-level value through linear regression.</p>
-    <p>Experiments on 2,556 field images spanning sunny, cloudy, rainy, night, soiled, and unusual conditions achieve an overall average error of 1.7 cm. The improved YOLOv5m reaches 0.918 mAP@0.5–0.95, while the context-assisted strategy reduces the nighttime average error to 0.8 cm.</p>
+    <p>The existing methods for water-level recognition often suffer from inaccurate readings in complex environments, which limits their practicality and reliability. In this paper, we propose a novel approach that combines an improved version of the YOLOv5m model with contextual knowledge for water-level identification.</p>
+    <p>We employ the adaptive threshold Canny operator and Hough transform for skew detection and correction of water-level images. The improved YOLOv5m model is employed to extract the water-level gauge from the input image, followed by refinement of the segmentation results using contextual priors. Additionally, we utilize a linear regression model to predict the water-level value based on the pixel height of the water-level gauge.</p>
+    <p>Extensive experiments conducted in real-world environments encompassing daytime, nighttime, occlusion, and lighting variations demonstrate that our proposed method achieves an average error of less than 2 cm.</p>
 
     <div class="paper-contributions">
       <article>
         <h3>Automatic gauge correction</h3>
-        <p>Adaptive edges and Hough lines estimate gauge tilt before affine correction.</p>
+        <p>Adaptive-threshold Canny edges and Hough lines detect gauge skew before affine correction.</p>
       </article>
       <article>
         <h3>Robust gauge segmentation</h3>
-        <p>A lighter improved YOLOv5m isolates the gauge across diverse visual conditions.</p>
+        <p>The improved YOLOv5m extracts and segments the water-level gauge from the corrected image.</p>
       </article>
       <article>
-        <h3>Context-aware stabilization</h3>
-        <p>Adjacent frames compensate for occlusion and abrupt day-to-night changes.</p>
+        <h3>Context-assisted prediction</h3>
+        <p>Contextual priors refine the detected height before linear regression predicts the water level.</p>
       </article>
     </div>
   </section>
@@ -91,19 +91,19 @@ header:
     <div class="paper-steps">
       <article>
         <h3>Gauge correction</h3>
-        <p>The gauge region is extracted first. Adaptive Canny edges and Hough lines estimate its tilt, followed by affine correction.</p>
+        <p>Object detection extracts the gauge region. Median-based adaptive Canny thresholds (σ = 0.33) and Hough lines estimate its tilt before affine correction.</p>
       </article>
       <article>
         <h3>Gauge segmentation</h3>
-        <p>An improved YOLOv5m model isolates the visible gauge while reducing unnecessary model complexity and overfitting.</p>
+        <p>The improved YOLOv5m replaces selected C3 modules with Bottleneck modules to reduce parameters and computational complexity while preventing overfitting.</p>
       </article>
       <article>
         <h3>Context assistance</h3>
-        <p>Consecutive frames are compared to compensate for occlusion and abrupt illumination changes, especially at night.</p>
+        <p>The height difference between consecutive frames is compared with a threshold to detect and adjust abnormal readings caused by nighttime obstruction.</p>
       </article>
       <article>
         <h3>Level estimation</h3>
-        <p>A linear-regression model maps the segmented gauge height to the final physical water-level value.</p>
+        <p>A least-squares linear-regression model maps normalized gauge height to the final water-level value using y = wx + b.</p>
       </article>
     </div>
   </section>
@@ -121,7 +121,22 @@ header:
 
   <section class="paper-section paper-container" id="results" aria-labelledby="results-title">
     <h2 id="results-title" class="paper-section-title">Results</h2>
-    <p class="paper-section-intro">The evaluation covers sunny, cloudy, rainy, night, soiled, and unusual scenes collected over ten days in Ningbo. The proposed method outperforms the compared approaches and remains below 3 cm average error in every tested condition.</p>
+    <p class="paper-section-intro">Comparative experiments evaluate the proposed method against traditional image-processing methods and previous state-of-the-art approaches under six environmental conditions.</p>
+
+    <div class="paper-dataset">
+      <article>
+        <h3>Dataset</h3>
+        <p>Images were collected at a location in Ningbo over 10 days at five-minute intervals. The dataset contains 2,556 images: the first 1,776 images are used as training data and the final 780 images as testing data.</p>
+      </article>
+      <article>
+        <h3>Environmental conditions</h3>
+        <p>The captured images span sunny, cloudy, rainy, and typhoon weather from day to night, including rapid water-level changes, nighttime obstruction, lighting variation, and mud blockage.</p>
+      </article>
+      <article>
+        <h3>Comparison</h3>
+        <p>The proposed method achieves a 1.7 cm average error and 46% of readings within 1 cm—21 percentage points higher and 0.2 cm lower in average error than the second-best method.</p>
+      </article>
+    </div>
 
     <div class="paper-results-grid">
       <figure class="paper-figure">
