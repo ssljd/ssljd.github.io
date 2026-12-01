@@ -126,7 +126,6 @@ html[data-theme="dark"] .paper-nav { background: rgba(17, 22, 28, 0.96); }
   font-size: clamp(1.05rem, 2vw, 1.22rem);
   line-height: 1.72;
 }
-.paper-abstract > p + p { margin-top: 1.15rem; }
 .paper-contributions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
