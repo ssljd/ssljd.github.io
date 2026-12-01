@@ -44,7 +44,7 @@ header:
   <section class="paper-media paper-container" aria-labelledby="video-title">
     <h2 id="video-title" class="paper-section-title">Video</h2>
     <video controls playsinline preload="metadata">
-      <source src="{{ '/water-level-detection-demo.mp4' | relative_url }}" type="video/mp4">
+      <source src="{{ '/assets/videos/water-level-detection-demo.mp4' | relative_url }}" type="video/mp4">
       Your browser does not support embedded video.
     </video>
   </section>
