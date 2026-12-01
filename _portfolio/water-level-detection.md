@@ -52,7 +52,24 @@ header:
 
   <section class="paper-section paper-container paper-abstract" id="abstract" aria-labelledby="abstract-title">
     <h2 id="abstract-title" class="paper-section-title">Abstract</h2>
-    <p>Existing water-level recognition methods can become unreliable when a gauge tilts, illumination changes, dirt obscures the scale, or nighttime imagery loses detail. We present a computer-vision pipeline that combines adaptive-threshold Canny edges and Hough-line correction with an improved YOLOv5m segmentation model. A context-assisted strategy compensates for implausible frame-to-frame changes, while linear regression converts visible gauge height into a physical water-level measurement. Experiments on 2,556 real-world images collected across six environmental conditions achieve an overall average error of 1.7 cm.</p>
+    <p>Camera-based water-level measurement is inexpensive and easy to deploy, but existing methods often become unreliable in complex environments. Gauge tilt, changing illumination, rain, dirt, occlusion, and low-detail nighttime imagery can all produce inaccurate readings.</p>
+    <p>We introduce an automatic water-level detection pipeline that combines adaptive-threshold Canny edges and Hough-line correction with an improved YOLOv5m segmentation model. The method isolates and straightens the gauge, segments its visible height, applies temporal context to correct implausible changes, and converts the result into a physical water-level value through linear regression.</p>
+    <p>Experiments on 2,556 field images spanning sunny, cloudy, rainy, night, soiled, and unusual conditions achieve an overall average error of 1.7 cm. The improved YOLOv5m reaches 0.918 mAP@0.5–0.95, while the context-assisted strategy reduces the nighttime average error to 0.8 cm.</p>
+
+    <div class="paper-contributions">
+      <article>
+        <h3>Automatic gauge correction</h3>
+        <p>Adaptive edges and Hough lines estimate gauge tilt before affine correction.</p>
+      </article>
+      <article>
+        <h3>Robust gauge segmentation</h3>
+        <p>A lighter improved YOLOv5m isolates the gauge across diverse visual conditions.</p>
+      </article>
+      <article>
+        <h3>Context-aware stabilization</h3>
+        <p>Adjacent frames compensate for occlusion and abrupt day-to-night changes.</p>
+      </article>
+    </div>
   </section>
 
   <section class="paper-highlights paper-container" aria-label="Key results">
@@ -66,7 +83,7 @@ header:
     <h2 id="method-title" class="paper-section-title">Method</h2>
     <p class="paper-section-intro">The system moves from a raw surveillance image to a stable water-level estimate in four stages.</p>
 
-    <figure class="paper-figure paper-figure--large">
+    <figure class="paper-figure paper-figure--large paper-figure--pipeline">
       <img src="{{ '/images/projects/water-level-detection/method-pipeline.jpg' | relative_url }}" alt="Pipeline showing gauge extraction, image correction, YOLOv5m segmentation, contextual adjustment, and linear-regression prediction">
       <figcaption>Overview of the proposed water-level measurement pipeline.</figcaption>
     </figure>
