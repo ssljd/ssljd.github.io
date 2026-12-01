@@ -25,7 +25,6 @@ header:
   <header class="paper-hero paper-container">
     <p class="paper-venue">Sensors 2024</p>
     <h1>A Complex Environmental Water-Level Detection Method Based on <span>Improved YOLOv5m</span></h1>
-    <p class="paper-tagline">Reliable camera-based water-level measurement under changing light, rain, occlusion, soiling, and nighttime conditions.</p>
 
     <div class="paper-authors" aria-label="Authors">
       <span><strong>Jiadong Li</strong><sup>1</sup></span>
@@ -112,7 +111,7 @@ header:
     <div class="paper-container">
       <h2 id="architecture-title" class="paper-section-title">Improved YOLOv5m</h2>
       <p class="paper-section-intro">The model retains multi-scale feature fusion through its backbone, FPN + PAN neck, and three prediction heads. Replacing selected C3 modules with lighter Bottleneck modules reduces parameters and helps prevent overfitting on water-gauge imagery.</p>
-      <figure class="paper-figure paper-figure--large">
+      <figure class="paper-figure paper-figure--large paper-figure--architecture">
         <img src="{{ '/images/projects/water-level-detection/model-architecture.jpg' | relative_url }}" alt="Architecture of the improved YOLOv5m network with backbone, head, and three prediction scales">
         <figcaption>Network architecture of the improved YOLOv5m model.</figcaption>
       </figure>
