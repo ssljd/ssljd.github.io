@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">QIRALS Research System</title>
+  <desc id="desc">Dark green research dashboard with source, AI, and library panels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071711"/><stop offset="1" stop-color="#163a2b"/></linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#baf7ce" stroke-opacity=".055"/></pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#000" flood-opacity=".3"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <circle cx="1050" cy="40" r="260" fill="#6df0a0" opacity=".07"/>
+  <g transform="translate(70 55)">
+    <text x="0" y="0" fill="#7bf0a4" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="4">LOCAL-FIRST RESEARCH INFRASTRUCTURE</text>
+    <text x="0" y="62" fill="#f4faf6" font-family="Georgia, serif" font-size="58">QIRALS</text>
+    <text x="0" y="101" fill="#c1d2c7" font-family="Arial, sans-serif" font-size="24">Research System</text>
+  </g>
+  <g transform="translate(70 200)" filter="url(#shadow)">
+    <rect width="1060" height="410" rx="16" fill="#f4f7f3"/>
+    <path d="M16 0h1028a16 16 0 0116 16v34H0V16A16 16 0 0116 0z" fill="#e6ece7"/>
+    <circle cx="24" cy="25" r="6" fill="#ff735f"/><circle cx="46" cy="25" r="6" fill="#f0bd4b"/><circle cx="68" cy="25" r="6" fill="#55c780"/>
+    <text x="530" y="30" fill="#657269" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">QIRALS / Research Workspace</text>
+    <rect y="50" width="220" height="360" fill="#123324"/>
+    <text x="28" y="96" fill="#fff" font-family="Georgia, serif" font-size="24" font-weight="700">QIRALS</text>
+    <text x="28" y="116" fill="#8fb09c" font-family="Arial, sans-serif" font-size="9" letter-spacing="2">RESEARCH SYSTEM</text>
+    <g font-family="Arial, sans-serif" font-size="13">
+      <rect x="18" y="145" width="184" height="38" rx="4" fill="#2f6b4c"/><text x="34" y="169" fill="#fff">Overview</text>
+      <text x="34" y="214" fill="#bad0c1">Information collection</text><text x="50" y="244" fill="#799988">Scientific papers</text><text x="50" y="272" fill="#799988">Institution tracking</text>
+      <text x="34" y="315" fill="#bad0c1">AI workspace</text><text x="34" y="355" fill="#bad0c1">Research library</text>
+    </g>
+    <g transform="translate(250 82)">
+      <text x="0" y="10" fill="#263c30" font-family="Georgia, serif" font-size="30">Research overview</text>
+      <rect x="590" y="-15" width="170" height="32" rx="16" fill="#dff3e5" stroke="#a3d5b3"/><circle cx="611" cy="1" r="5" fill="#2a9c59"/><text x="625" y="5" fill="#27633f" font-family="Arial, sans-serif" font-size="11">Local service connected</text>
+      <g transform="translate(0 45)">
+        <rect width="250" height="76" fill="#fff" stroke="#d7dfd8"/><text x="18" y="27" fill="#78877d" font-family="Arial, sans-serif" font-size="11">VALIDATED PROVIDERS</text><text x="18" y="58" fill="#153a27" font-family="Arial, sans-serif" font-size="25" font-weight="700">11</text>
+        <rect x="266" width="250" height="76" fill="#fff" stroke="#d7dfd8"/><text x="284" y="27" fill="#78877d" font-family="Arial, sans-serif" font-size="11">TRACKED INSTITUTIONS</text><text x="284" y="58" fill="#153a27" font-family="Arial, sans-serif" font-size="25" font-weight="700">82</text>
+        <rect x="532" width="228" height="76" fill="#fff" stroke="#d7dfd8"/><text x="550" y="27" fill="#78877d" font-family="Arial, sans-serif" font-size="11">AI PROVIDER PRESETS</text><text x="550" y="58" fill="#153a27" font-family="Arial, sans-serif" font-size="25" font-weight="700">8+</text>
+      </g>
+      <g transform="translate(0 143)">
+        <rect width="450" height="154" fill="#fff" stroke="#d7dfd8"/><text x="18" y="28" fill="#263c30" font-family="Arial, sans-serif" font-size="14" font-weight="700">Evidence pipeline</text>
+        <circle cx="27" cy="60" r="7" fill="#65c887"/><path d="M27 67v64" stroke="#b8c8bc" stroke-width="2"/><circle cx="27" cy="93" r="7" fill="#65c887"/><circle cx="27" cy="127" r="7" fill="#f0bd4b"/>
+        <g fill="#415448" font-family="Arial, sans-serif" font-size="12"><text x="48" y="64">Source discovery and collection</text><text x="48" y="98">Verification and deduplication</text><text x="48" y="132">AI analysis and review</text></g>
+        <rect x="466" width="294" height="154" fill="#fff" stroke="#d7dfd8"/><text x="484" y="28" fill="#263c30" font-family="Arial, sans-serif" font-size="14" font-weight="700">Research library</text>
+        <g fill="#edf3ee"><rect x="484" y="46" width="258" height="25" rx="3"/><rect x="484" y="80" width="258" height="25" rx="3"/><rect x="484" y="114" width="258" height="25" rx="3"/></g>
+        <g fill="#476051" font-family="Arial, sans-serif" font-size="10"><text x="499" y="63">Verified paper · PDF · provenance</text><text x="499" y="97">Analysis report · prompt fingerprint</text><text x="499" y="131">Monthly synthesis · linked evidence</text></g>
+      </g>
+    </g>
+  </g>
+</svg>
