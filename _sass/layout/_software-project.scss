@@ -66,12 +66,13 @@
   content: "";
   mask-image: linear-gradient(to bottom, #000, transparent 82%);
 }
-.rs-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, .83fr) minmax(590px, 1.17fr); gap: clamp(3rem, 6vw, 6.5rem); align-items: center; }
+.rs-hero__grid { position: relative; display: grid; min-width: 0; grid-template-columns: minmax(0, .83fr) minmax(590px, 1.17fr); gap: clamp(3rem, 6vw, 6.5rem); align-items: center; }
+.rs-hero__copy { min-width: 0; }
 .rs-eyebrow,
 .rs-label { margin: 0 0 1.15rem; color: var(--rs-green); font-size: .75rem; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
 .rs-eyebrow { display: flex; align-items: center; gap: .65rem; color: var(--rs-mint); }
 .rs-eyebrow span { width: 1.7rem; height: 1px; background: currentColor; }
-.rs-hero h1 { max-width: 690px; margin: 0; font-family: Georgia, "Songti SC", serif; font-size: clamp(3.35rem, 5vw, 5.55rem); font-weight: 400; letter-spacing: -.055em; line-height: 1.02; }
+.rs-hero h1 { max-width: 690px; margin: 0; overflow-wrap: anywhere; font-family: Georgia, "Songti SC", serif; font-size: clamp(3.35rem, 5vw, 5.55rem); font-weight: 400; letter-spacing: -.055em; line-height: 1.02; }
 .rs-hero h1 em { display: block; color: var(--rs-mint); font-style: normal; font-weight: 400; }
 .rs-hero__lead { max-width: 635px; margin: 1.7rem 0 0; color: #b1c5b8; font-size: 1.04rem; line-height: 1.86; }
 .rs-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
@@ -85,7 +86,7 @@
 .rs-hero__principles li { display: flex; align-items: center; gap: .42rem; color: #829b8b; font-size: .72rem; }
 .rs-hero__principles i { width: .38rem; height: .38rem; border-radius: 50%; background: var(--rs-green-2); box-shadow: 0 0 0 3px rgba(57, 169, 109, .13); }
 
-.rs-product { overflow: hidden; border: 1px solid rgba(165, 216, 183, .25); border-radius: 1rem; background: #f4f7f3; box-shadow: 0 35px 95px rgba(0, 0, 0, .38); color: #1b3023; transform: perspective(1600px) rotateY(-2deg); transform-origin: center left; }
+.rs-product { width: 100%; min-width: 0; max-width: 100%; overflow: hidden; border: 1px solid rgba(165, 216, 183, .25); border-radius: 1rem; background: #f4f7f3; box-shadow: 0 35px 95px rgba(0, 0, 0, .38); color: #1b3023; transform: perspective(1600px) rotateY(-2deg); transform-origin: center left; }
 .rs-product__chrome { position: relative; display: flex; height: 2.65rem; align-items: center; gap: .38rem; padding: 0 .9rem; border-bottom: 1px solid #d7dfd9; background: #e9eeea; }
 .rs-product__chrome > span { width: .58rem; height: .58rem; border-radius: 50%; background: #bfc8c1; }
 .rs-product__chrome > span:first-child { background: #e76d5d; }
@@ -275,7 +276,7 @@
 .rs-footer a:focus-visible { color: var(--rs-mint); }
 
 @media (max-width: 1120px) {
-  .rs-hero__grid { grid-template-columns: 1fr; }
+  .rs-hero__grid { grid-template-columns: minmax(0, 1fr); }
   .rs-hero__copy { max-width: 830px; }
   .rs-product { width: min(850px, 100%); transform: none; }
   .rs-engineering__grid { grid-template-columns: repeat(2, 1fr); }
@@ -290,7 +291,7 @@
   .rs-container { width: min(100% - 2rem, 1240px); }
   .rs-nav__links a:nth-child(-n+2) { display: none; }
   .rs-hero { padding-top: 8.5rem; }
-  .rs-hero h1 { font-size: clamp(3rem, 12vw, 4.7rem); }
+  .rs-hero h1 { font-size: clamp(2.75rem, 11vw, 4.7rem); }
   .rs-facts .rs-container { grid-template-columns: repeat(2, 1fr); }
   .rs-facts article:nth-child(3) { border-left: 0; }
   .rs-facts article:nth-child(-n+2) { border-bottom: 1px solid var(--rs-line); }
@@ -318,7 +319,8 @@
   .rs-product { overflow: hidden; }
   .rs-product__body { min-width: 0; grid-template-columns: 1fr; }
   .rs-product__sidebar { display: none; }
-  .rs-product__workspace { padding: .85rem; }
+  .rs-product__workspace { min-width: 0; padding: .85rem; overflow: hidden; }
+  .rs-product__metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rs-product__panels { grid-template-columns: 1fr; }
   .rs-facts .rs-container { grid-template-columns: 1fr; }
   .rs-facts article + article { border-top: 1px solid var(--rs-line); border-left: 0; }
